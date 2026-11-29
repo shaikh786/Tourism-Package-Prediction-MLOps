@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+mlruns/
+mlflow.db
+Xtrain.csv
+Xtest.csv
+ytrain.csv
+ytest.csv
+git.txt
+.venv/
