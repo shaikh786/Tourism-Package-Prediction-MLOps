@@ -87,11 +87,11 @@ with mlflow.start_run(run_name="xgboost-gridsearch"):
         pred = best_model.predict(X)
         proba = best_model.predict_proba(X)[:, 1]
         metrics.update({
-            f"{name}_accuracy": accuracy_score(y, pred),
-            f"{name}_precision": precision_score(y, pred),
-            f"{name}_recall": recall_score(y, pred),
-            f"{name}_f1": f1_score(y, pred),
-            f"{name}_roc_auc": roc_auc_score(y, proba),
+            f"{name}_accuracy": float(accuracy_score(y, pred)),
+            f"{name}_precision": float(precision_score(y, pred)),
+            f"{name}_recall": float(recall_score(y, pred)),
+            f"{name}_f1": float(f1_score(y, pred)),
+            f"{name}_roc_auc": float(roc_auc_score(y, proba)),
         })
     mlflow.log_metrics(metrics)
 
